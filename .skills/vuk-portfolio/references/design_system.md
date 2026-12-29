@@ -31,7 +31,7 @@ project). The tokens live in `src/styles/global.css`; this file explains how to 
 | `--glass`, `--glass-strong`, `--glass-solid` | Surface fill: default, nav/hover, opaque fallback |
 | `--glass-edge`, `--glass-shine`, `--glass-line` | Rim, top highlight, inner dividers |
 | `--glass-shadow`, `--glass-blur` | Elevation and the backdrop filter |
-| `--fill`, `--fill-hover` | Chips, segmented control track, neutral pills |
+| `--fill` | Chips, segmented control track, neutral pills |
 | `--radius-lg / md / sm` | 28px cards, 20px compact cards and lists, 12px inner elements |
 
 ## Building blocks

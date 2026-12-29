@@ -268,7 +268,7 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
 
   const render = (now: number) => {
     frame = 0;
-    const dt = Math.min((now - last) / 1000, 0.1);
+    const dt = Math.min(Math.max(now - last, 0) / 1000, 0.1);
     last = now;
     const still = reducedMotion.matches;
 
@@ -289,7 +289,7 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
 
     renderer.render(scene, camera);
     // Animated: keep going. Reduced motion: draw only when something changes.
-    if (!still) schedule();
+    if (!still) frame = requestAnimationFrame(render);
   };
 
   const schedule = () => {
@@ -302,9 +302,13 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
   const onPointer = (e: PointerEvent) => {
     pointer.set((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2);
   };
-  const onScroll = () => {
+  const placeAndDraw = () => {
     place();
     schedule();
+  };
+  // Under reduced motion nothing depends on scroll, so don't redraw for it.
+  const onScroll = () => {
+    if (!reducedMotion.matches) placeAndDraw();
   };
   const onResize = () => {
     resize();
@@ -322,7 +326,7 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize);
   document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', onScroll);
+  reducedMotion.addEventListener('change', placeAndDraw);
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', schedule);
 
@@ -340,7 +344,7 @@ export function createScene(canvas: HTMLCanvasElement): () => void {
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onResize);
     document.removeEventListener('visibilitychange', schedule);
-    reducedMotion.removeEventListener('change', onScroll);
+    reducedMotion.removeEventListener('change', placeAndDraw);
     canvas.removeEventListener('webglcontextlost', onLost);
     canvas.removeEventListener('webglcontextrestored', schedule);
     fieldGeometry.dispose();

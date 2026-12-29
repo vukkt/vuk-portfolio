@@ -6,20 +6,30 @@ const LINK_LABELS: Record<string, string> = {
   github: 'GitHub',
   npm: 'npm',
   live: 'Website',
-  demo: 'Demo',
+  video: 'Video',
 };
 
-export function ProjectLinks({ links }: { links: Project['links'] }) {
-  const entries = Object.entries(links);
+export function ProjectLinks({ project }: { project: Project }) {
+  const entries = Object.entries(project.links);
   if (entries.length === 0) return null;
   return (
     <div className="project-links">
-      {entries.map(([key, url]) => (
-        <a key={key} className="text-link" href={url} target="_blank" rel="noopener noreferrer">
-          {LINK_LABELS[key] ?? key}
-          <span aria-hidden="true">↗</span>
-        </a>
-      ))}
+      {entries.map(([key, url]) => {
+        const label = LINK_LABELS[key] ?? key;
+        return (
+          <a
+            key={key}
+            className="text-link"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${label}: ${project.name}`}
+          >
+            {label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -79,7 +89,7 @@ export function ProjectCard({ project, large = false }: Props) {
         )}
         <div className="project-card__meta">
           <span className="project-card__role">{project.role}</span>
-          <ProjectLinks links={project.links} />
+          <ProjectLinks project={project} />
         </div>
       </div>
     </article>

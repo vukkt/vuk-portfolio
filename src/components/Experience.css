@@ -1,5 +1,4 @@
 .experience__list {
-  list-style: none;
   padding: 0.5rem clamp(1.5rem, 3vw, 2.25rem);
 }
 

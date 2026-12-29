@@ -105,9 +105,13 @@ When Vuk asks for a specific change (e.g. "add a new project", "change the green
   experience:  [{ id, role, company, location, period, summary, highlights: [], stack: [] }],
   projects:    [{ id, name, tagline, description, facts?, steps?, image?, imageAlt?, stack: [], role, status, featured?, links: {} }],
   education:   [{ title, institution, period }],
-  languages:   [{ name, level }]
+  languages:   [{ name, level }],
+  cv:          { ... }                                           // CV-only copy, read by build_cv.cjs
 }
 ```
+
+`identity.phone`, `experience[].highlights` and `cv` are for the CV only: the sync script leaves
+them out of `src/data/portfolio.ts`, so they don't ship to visitors.
 
 ### Adding a new project
 
@@ -119,7 +123,7 @@ When Vuk asks for a specific change (e.g. "add a new project", "change the green
   "description": "1–2 sentence summary. Include outcomes if possible.",
   "stack": ["Tech", "Stack", "List"],
   "role": "Your role on the project",
-  "status": "open-source | eu-project | wip",
+  "status": "open-source | eu-project | client | wip",
   "featured": true,
   "links": { "live": "https://...", "github": "https://..." }
 }

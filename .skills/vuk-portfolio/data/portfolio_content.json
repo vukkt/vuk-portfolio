@@ -209,6 +209,7 @@
       "status": "open-source",
       "featured": true,
       "links": {
+        "live": "https://vukkt.github.io/iglass/",
         "github": "https://github.com/vukkt/iglass"
       }
     },

@@ -7,8 +7,7 @@
     <title>Vuk Topalovic · Senior Full-Stack Engineer</title>
     <meta name="description" content="Vuk Topalovic is a senior full-stack engineer in Belgrade building web platforms and developer tools: token-warden, iglass, and EU platforms like OpenBEP4EU, EnerShare and Resonance." />
     <meta name="author" content="Vuk Topalovic" />
-    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Vuk Topalovic · Senior Full-Stack Engineer" />
     <meta property="og:description" content="Web platforms and developer tools, built end to end." />
@@ -21,7 +20,8 @@
          minutes off around sunrise/sunset; React re-resolves on mount. */
       (function () {
         try {
-          var mode = localStorage.getItem('vuk-portfolio-theme');
+          var mode;
+          try { mode = localStorage.getItem('vuk-portfolio-theme'); } catch (e) { /* storage blocked: follow daylight */ }
           if (mode !== 'light' && mode !== 'dark') {
             var LAT = { Africa: 5, America: 35, Antarctica: -70, Arctic: 78, Asia: 30, Atlantic: 35, Australia: -30, Europe: 50, Indian: -10, Pacific: -15 };
             var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -49,6 +49,7 @@
           }
           document.documentElement.setAttribute('data-theme', mode);
           document.documentElement.style.colorScheme = mode;
+          if (mode === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f2f2f7');
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }

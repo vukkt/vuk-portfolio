@@ -36,6 +36,12 @@ if (!fs.existsSync(dataPath)) {
 }
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 
+// Everything in the module ships to every visitor, so leave out what only the CV uses:
+// the phone number, the cv block and the per-project highlights.
+delete data.identity.phone;
+delete data.cv;
+for (const job of data.experience) delete job.highlights;
+
 // ---------- generate module ----------
 const isTs = outPath.endsWith('.ts') || outPath.endsWith('.tsx');
 
@@ -47,7 +53,6 @@ export interface Identity {
   location: string;
   status: string;
   email: string;
-  phone: string;
   links: Record<string, string>;
 }
 
@@ -75,7 +80,6 @@ export interface Experience {
   location: string;
   period: string;
   summary: string;
-  highlights: string[];
   stack: string[];
 }
 
@@ -109,20 +113,6 @@ export interface Language {
   level: string;
 }
 
-export interface CvExtras {
-  headline: string;
-  website: string;
-  summary: string;
-  /** Project ids, in order, for the CV's "Selected projects". */
-  projects: string[];
-  /** Short one-paragraph versions of project descriptions, used by the one-page CV. */
-  projectBlurbs: Record<string, string>;
-  /** Shorter bullets per experience id for the one-page CV. */
-  highlights?: Record<string, string[]>;
-  /** Condensed skill groups for the CV (falls back to the site's stack). */
-  skills?: StackGroup[];
-}
-
 export interface PortfolioContent {
   identity: Identity;
   hero: Hero;
@@ -132,7 +122,6 @@ export interface PortfolioContent {
   projects: Project[];
   education: Education[];
   languages: Language[];
-  cv: CvExtras;
 }
 `;
 

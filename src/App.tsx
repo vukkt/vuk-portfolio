@@ -7,6 +7,9 @@ import { Experience } from './components/Experience';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 
+/** Only the Vercel build is served at the root. GitHub Pages has no analytics script to load. */
+const ON_VERCEL = import.meta.env.BASE_URL === '/';
+
 export default function App() {
   return (
     <>
@@ -24,7 +27,7 @@ export default function App() {
         <span>© {new Date().getFullYear()} Vuk Topalovic</span>
         <span>Belgrade, Serbia</span>
       </footer>
-      <Analytics />
+      {ON_VERCEL && <Analytics />}
     </>
   );
 }

@@ -12,7 +12,7 @@ export function Hero() {
           {identity.status}
         </p>
         <h1 className="hero__title">
-          {hero.title}
+          {hero.title}{' '}
           <span className="hero__subtitle">{hero.subtitle}</span>
         </h1>
         <p className="hero__intro">{identity.tagline}</p>

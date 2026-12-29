@@ -9,8 +9,7 @@
 }
 
 @media (max-width: 680px) {
-  .projects__grid > .project-card,
-  .projects__grid > .project-card--large {
+  .projects__grid > .project-card {
     grid-column: 1 / -1;
   }
 }

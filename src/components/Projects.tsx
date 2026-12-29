@@ -39,7 +39,7 @@ export function Projects() {
                   <span className="projects__row-kind">{STATUS_LABELS[project.status]}</span>
                 </div>
                 <p className="projects__row-tagline">{project.tagline}</p>
-                <ProjectLinks links={project.links} />
+                <ProjectLinks project={project} />
               </li>
             ))}
           </ul>

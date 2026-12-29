@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ThemeContext, useTheme } from './theme-context';
 import type { Theme, ThemeMode } from './theme-context';
@@ -6,12 +6,15 @@ import { daylightWindow, msUntilNextDaylightChange, resolveDaylightTheme } from 
 
 const STORAGE_KEY = 'vuk-portfolio-theme';
 
-const CYCLE: ThemeMode[] = ['auto', 'light', 'dark'];
+const MODES: ThemeMode[] = ['auto', 'light', 'dark'];
 
 function getInitialMode(): ThemeMode {
-  if (typeof window === 'undefined') return 'auto';
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === 'light' || stored === 'dark' || stored === 'auto') return stored;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') return stored;
+  } catch {
+    /* Storage is blocked: follow daylight. */
+  }
   return 'auto';
 }
 
@@ -24,9 +27,7 @@ function formatHour(hour: number): string {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<ThemeMode>(getInitialMode);
-  const [autoTheme, setAutoTheme] = useState<Theme>(() =>
-    typeof window === 'undefined' ? 'dark' : resolveDaylightTheme()
-  );
+  const [autoTheme, setAutoTheme] = useState<Theme>(() => resolveDaylightTheme());
 
   const theme: Theme = mode === 'auto' ? autoTheme : mode;
 
@@ -59,19 +60,23 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [mode]);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.style.colorScheme = theme;
-    localStorage.setItem(STORAGE_KEY, mode);
-  }, [mode, theme]);
+    const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+  }, [theme]);
 
-  const cycleTheme = useCallback(() => {
-    setMode(prev => CYCLE[(CYCLE.indexOf(prev) + 1) % CYCLE.length]);
-  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, mode);
+    } catch {
+      /* Storage is blocked: the choice lasts until the page closes. */
+    }
+  }, [mode]);
 
-  const value = useMemo(
-    () => ({ mode, theme, cycleTheme, setMode }),
-    [mode, theme, cycleTheme]
-  );
+  const value = useMemo(() => ({ mode, theme, setMode }), [mode, theme]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
@@ -115,13 +120,12 @@ export function ThemeToggle() {
   }, [theme]);
 
   return (
-    <div className="theme-toggle" role="radiogroup" aria-label="Appearance">
-      {CYCLE.map(option => (
+    <div className="theme-toggle" role="group" aria-label="Appearance">
+      {MODES.map(option => (
         <button
           key={option}
           type="button"
-          role="radio"
-          aria-checked={mode === option}
+          aria-pressed={mode === option}
           aria-label={option === 'auto' ? autoHint : LABELS[option]}
           title={option === 'auto' ? autoHint : LABELS[option]}
           className="theme-toggle__option"

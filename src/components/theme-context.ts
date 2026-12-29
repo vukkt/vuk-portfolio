@@ -11,8 +11,6 @@ export interface ThemeContextValue {
   mode: ThemeMode;
   /** Resolved theme for the current mode. */
   theme: Theme;
-  /** auto -> light -> dark -> auto */
-  cycleTheme: () => void;
   setMode: (mode: ThemeMode) => void;
 }
 
