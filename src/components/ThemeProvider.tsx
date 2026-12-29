@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { ThemeContext, useTheme } from './theme-context';
 import type { Theme, ThemeMode } from './theme-context';
 import { daylightWindow, msUntilNextDaylightChange, resolveDaylightTheme } from './daylight';
@@ -59,7 +60,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     };
   }, [mode]);
 
-  useEffect(() => {
+  // Layout effect: a view transition takes its picture of the new theme right after the update.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
     root.style.colorScheme = theme;
@@ -105,6 +107,29 @@ const ICONS: Record<ThemeMode, ReactNode> = {
 
 const LABELS: Record<ThemeMode, string> = { auto: 'Auto', light: 'Light', dark: 'Dark' };
 
+/** Spreads the new theme out from the pressed button, where the browser supports view transitions. */
+function spreadFrom(button: HTMLElement, update: () => void) {
+  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    update();
+    return;
+  }
+  const box = button.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document
+    .startViewTransition(() => flushSync(update))
+    .ready.then(() =>
+      document.documentElement.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+      )
+    )
+    .catch(() => {
+      /* Skipped, e.g. in a hidden tab: the theme has changed anyway. */
+    });
+}
+
 export function ThemeToggle() {
   const { mode, theme, setMode } = useTheme();
 
@@ -120,7 +145,7 @@ export function ThemeToggle() {
   }, [theme]);
 
   return (
-    <div className="theme-toggle" role="group" aria-label="Appearance">
+    <div className="theme-toggle glass" role="group" aria-label="Appearance">
       {MODES.map(option => (
         <button
           key={option}
@@ -129,7 +154,7 @@ export function ThemeToggle() {
           aria-label={option === 'auto' ? autoHint : LABELS[option]}
           title={option === 'auto' ? autoHint : LABELS[option]}
           className="theme-toggle__option"
-          onClick={() => setMode(option)}
+          onClick={e => spreadFrom(e.currentTarget, () => setMode(option))}
         >
           {ICONS[option]}
         </button>

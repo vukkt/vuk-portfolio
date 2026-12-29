@@ -90,11 +90,8 @@ export interface Project {
   description: string;
   /** Short verifiable facts shown under the description (version, test count...). */
   facts?: string[];
-  /** Ordered stages drawn as a small pipeline on the card. */
+  /** Ordered stages drawn as a numbered row. */
   steps?: string[];
-  /** Path relative to public/, e.g. "projects/iglass.webp". */
-  image?: string;
-  imageAlt?: string;
   stack: string[];
   role: string;
   status: 'open-source' | 'eu-project' | 'client' | 'wip';

@@ -55,7 +55,7 @@ Claude reads the SKILL.md, knows the design system, edits the JSON, runs the syn
 | You want to... | Do this |
 |---|---|
 | Change a project description | Edit `data/portfolio_content.json`, run sync |
-| Add a new project | Edit JSON, place it in `projects[]` in display order (`featured: true` for a main card), run sync |
+| Add a new project | Edit JSON, place it in `projects[]` in display order (large with a demo only if listed in `DEMOS` in `Projects.tsx`), run sync |
 | Change the accent colour | Edit `--accent` (light and dark) in `src/styles/global.css` |
 | Add a new section | Add data to JSON, sync, create a component in `src/components/` following the existing ones |
 | Tweak a component's look | Edit the component's `.css` file next to it |

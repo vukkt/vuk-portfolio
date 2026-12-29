@@ -197,8 +197,6 @@
         "200+ tests",
         "100+ GitHub stars"
       ],
-      "image": "projects/iglass.webp",
-      "imageAlt": "A translucent Ghostty terminal window using the iglass Frosted theme",
       "stack": [
         "Shell",
         "Python",

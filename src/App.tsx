@@ -1,5 +1,4 @@
 import { Analytics } from '@vercel/analytics/react';
-import { Scene } from './components/Scene';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
@@ -13,8 +12,6 @@ const ON_VERCEL = import.meta.env.BASE_URL === '/';
 export default function App() {
   return (
     <>
-      <div className="backdrop" aria-hidden="true" />
-      <Scene />
       <Nav />
       <main>
         <Hero />
@@ -23,7 +20,7 @@ export default function App() {
         <About />
         <Contact />
       </main>
-      <footer className="site-footer container">
+      <footer className="site-footer">
         <span>© {new Date().getFullYear()} Vuk Topalovic</span>
         <span>Belgrade, Serbia</span>
       </footer>

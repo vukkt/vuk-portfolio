@@ -101,9 +101,9 @@ When Vuk asks for a specific change (e.g. "add a new project", "change the green
   identity:    { name, handle, tagline, location, status, email, phone, links: {} },
   hero:        { title, subtitle, intro, glance: [{ label, value }] },
   about:       { summary: [] },                                  // array of paragraphs
-  stack:       [{ category, items: [] }],                        // grouped chips
+  stack:       [{ category, items: [] }],                        // grouped lists
   experience:  [{ id, role, company, location, period, summary, highlights: [], stack: [] }],
-  projects:    [{ id, name, tagline, description, facts?, steps?, image?, imageAlt?, stack: [], role, status, featured?, links: {} }],
+  projects:    [{ id, name, tagline, description, facts?, steps?, stack: [], role, status, featured?, links: {} }],
   education:   [{ title, institution, period }],
   languages:   [{ name, level }],
   cv:          { ... }                                           // CV-only copy, read by build_cv.cjs
@@ -135,7 +135,7 @@ Order is display order. Featured projects (the main six) come first, most import
 
 Full spec in `references/design_system.md`. Quick rules:
 
-- **Liquid Glass.** Translucent blurred surfaces (`.glass`) over a soft fixed colour field.
+- **Liquid Glass.** A drop of 3D glass bends the name in the hero; `.glass` is only for floating controls.
 - **System fonts** (SF Pro first). No web fonts.
 - **One accent:** Apple system blue. Light, dark and auto themes are all first-class.
 - **Accessible fallbacks:** solid surfaces under reduced transparency / increased contrast; no motion under reduced motion.

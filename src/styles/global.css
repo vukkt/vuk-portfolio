@@ -1,84 +1,57 @@
 /* =========================================================
    global.css — design tokens, glass material, base styles.
-   Liquid Glass look: soft colour field behind translucent,
-   blurred surfaces. See .skills/vuk-portfolio/references/design_system.md
+   A quiet page; glass only where something floats or can be
+   tried. See .skills/vuk-portfolio/references/design_system.md
    ========================================================= */
 
-/* ---------- tokens: light ---------- */
 :root {
   color-scheme: light;
 
-  --bg: #f2f2f7;
-  --text: #1d1d1f;
-  --text-secondary: #4f4f55;
-  --text-tertiary: #6e6e73;
-  --accent: #0066cc;
+  --bg: #f3f4f6;
+  --raised: #ffffff;
+  --text: #101216;
+  --text-secondary: #50545d;
+  --line: rgb(16 18 22 / 0.16);
+  --accent: #0b57d0;
   --accent-contrast: #ffffff;
-  --green: #1f8f3a;
+  --green: #16a34a;
+  --fill: rgb(16 18 22 / 0.07);
+  --fill-strong: rgb(16 18 22 / 0.14);
 
-  /* colour field behind the glass */
-  --field-1: rgba(0, 122, 255, 0.28);
-  --field-2: rgba(175, 82, 222, 0.22);
-  --field-3: rgba(48, 176, 199, 0.24);
-  --field-4: rgba(255, 149, 0, 0.16);
-
-  /* glass material */
-  --glass: rgba(255, 255, 255, 0.58);
-  --glass-strong: rgba(255, 255, 255, 0.78);
+  /* glass: controls that float over content */
+  --glass: rgb(250 251 253 / 0.66);
   --glass-solid: #ffffff;
-  --glass-edge: rgba(255, 255, 255, 0.85);
-  --glass-line: rgba(0, 0, 0, 0.08);
-  --glass-shine: rgba(255, 255, 255, 0.9);
-  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 40px rgba(31, 38, 64, 0.1);
-  --glass-blur: blur(28px) saturate(180%);
+  --glass-rim: rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 1px 2px rgb(16 18 22 / 0.1), 0 10px 32px -8px rgb(16 18 22 / 0.24);
 
-  --fill: rgba(120, 120, 128, 0.12);
-
-  /* type */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
-
-  /* shape + layout */
-  --radius-lg: 28px;
-  --radius-md: 20px;
-  --radius-sm: 12px;
-  --max-width: 1120px;
-  --gutter: clamp(1rem, 4vw, 2rem);
-  --section-gap: clamp(4.5rem, 10vw, 7.5rem);
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --radius-lg: 32px;
+  --radius-sm: 14px;
+  --gutter: clamp(1.125rem, 4vw, 3.5rem);
+  --max-width: 92rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---------- tokens: dark ---------- */
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #000000;
-  --text: #f5f5f7;
-  --text-secondary: #b4b4ba;
-  --text-tertiary: #8e8e93;
-  --accent: #4da3ff;
-  --accent-contrast: #001a33;
-  --green: #32d74b;
+  --bg: #0c0d10;
+  --raised: #191b20;
+  --text: #f2f4f8;
+  --text-secondary: #a9aeb9;
+  --line: rgb(242 244 248 / 0.18);
+  --accent: #8ab8ff;
+  --accent-contrast: #06152e;
+  --green: #35c866;
+  --fill: rgb(242 244 248 / 0.1);
+  --fill-strong: rgb(242 244 248 / 0.2);
 
-  --field-1: rgba(10, 132, 255, 0.34);
-  --field-2: rgba(191, 90, 242, 0.28);
-  --field-3: rgba(64, 200, 224, 0.2);
-  --field-4: rgba(255, 159, 10, 0.14);
-
-  --glass: rgba(28, 28, 32, 0.52);
-  --glass-strong: rgba(36, 36, 40, 0.74);
-  --glass-solid: #1c1c1e;
-  --glass-edge: rgba(255, 255, 255, 0.14);
-  --glass-line: rgba(255, 255, 255, 0.09);
-  --glass-shine: rgba(255, 255, 255, 0.16);
-  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 48px rgba(0, 0, 0, 0.45);
-
-  --fill: rgba(120, 120, 128, 0.24);
+  --glass: rgb(28 30 36 / 0.62);
+  --glass-solid: #22252b;
+  --glass-rim: rgb(255 255 255 / 0.24);
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 36px -8px rgb(0 0 0 / 0.7);
 }
 
-/* ---------- reset ---------- */
 *,
 *::before,
 *::after {
@@ -92,29 +65,23 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
+  font-family: var(--font);
   font-size: 1.0625rem;
   line-height: 1.55;
   letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+  overflow-x: clip;
 }
 
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -128,50 +95,34 @@ ul {
 
 button {
   font: inherit;
+  letter-spacing: inherit;
   color: inherit;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2.5px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
-}
-
-/* ---------- colour field ---------- */
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40vmax 40vmax at 8% 4%, var(--field-1), transparent 70%),
-    radial-gradient(36vmax 36vmax at 92% 18%, var(--field-2), transparent 70%),
-    radial-gradient(42vmax 42vmax at 75% 92%, var(--field-3), transparent 70%),
-    radial-gradient(30vmax 30vmax at 12% 78%, var(--field-4), transparent 70%);
 }
 
 /* ---------- glass material ---------- */
 .glass {
-  position: relative;
   background: var(--glass);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-edge);
-  border-radius: var(--radius-lg);
-  box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: inset 0 0 0 0.5px var(--glass-rim), inset 0 1px 0 var(--glass-rim), var(--glass-shadow);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: var(--glass-strong);
+    background: var(--glass-solid);
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .glass {
     background: var(--glass-solid);
     -webkit-backdrop-filter: none;
@@ -179,131 +130,113 @@ button {
   }
 }
 
-@media (prefers-contrast: more) {
-  .glass {
-    background: var(--glass-solid);
-    border-color: var(--text-tertiary);
-  }
-}
-
 /* ---------- layout ---------- */
-.container {
-  width: 100%;
+.section,
+.site-footer {
   max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
 .section {
-  padding-top: var(--section-gap);
-}
-
-.section-header {
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
-  max-width: 40rem;
-}
-
-.section-eyebrow {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
+  padding-top: clamp(6.5rem, 13vw, 12rem);
 }
 
 .section-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3rem);
+  max-width: 16em;
+  margin-bottom: clamp(2.25rem, 5vw, 4.5rem);
+  font-size: clamp(2.375rem, 6vw, 5.25rem);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-
-.section-lede {
-  margin-top: 0.875rem;
-  font-size: 1.1875rem;
-  color: var(--text-secondary);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
 /* ---------- small shared pieces ---------- */
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
-
-.chip {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1;
-  padding: 0.4375rem 0.6875rem;
-  border-radius: 999px;
-  background: var(--fill);
-  color: var(--text-secondary);
-  letter-spacing: 0;
-}
-
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 44px;
+  min-height: 2.875rem;
   padding: 0 1.25rem;
-  border-radius: 999px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--fill);
   font-size: 1rem;
-  font-weight: 500;
-  border: 1px solid transparent;
+  font-weight: 550;
   cursor: pointer;
-  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), filter 0.2s var(--ease);
+  transition: background-color 0.2s, scale 0.2s var(--ease);
+}
+
+.button:hover {
+  background: var(--fill-strong);
 }
 
 .button:active {
-  transform: scale(0.97);
+  scale: 0.97;
 }
 
-.button--primary {
+.button--primary,
+.button--primary:hover {
   background: var(--accent);
   color: var(--accent-contrast);
 }
 
 .button--primary:hover {
-  filter: brightness(1.08);
-}
-
-.button--glass {
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border-color: var(--glass-edge);
-  box-shadow: inset 0 1px 0 var(--glass-shine);
-}
-
-.button--glass:hover {
-  background: var(--glass-strong);
+  filter: brightness(1.1);
 }
 
 .text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 0.2em;
 }
 
 .text-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
 }
 
-/* ---------- reveal on scroll ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: clamp(5rem, 10vw, 9rem);
+  padding-bottom: 2.25rem;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+@media (max-width: 760px) {
+  .site-footer {
+    padding-bottom: 6.5rem; /* clear of the bar at the bottom */
+  }
+}
+
+/* ---------- motion ---------- */
+/* The theme spreads out from its button (ThemeProvider.tsx). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The demos grow into place as they scroll in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .feature__demo {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    @keyframes settle {
+      from {
+        scale: 0.9;
+      }
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -311,36 +244,9 @@ button {
     scroll-behavior: auto;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
-}
-
-/* Printed pages never scroll, so nothing would reveal. */
-@media print {
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ---------- footer ---------- */
-.site-footer {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-top: 3rem;
-  padding-bottom: 2.5rem;
-  font-size: 0.875rem;
-  color: var(--text-tertiary);
 }

@@ -1,68 +1,209 @@
-.projects__grid {
+.feature {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(0.875rem, 2vw, 1.25rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
 }
 
-.projects__grid > .project-card {
-  grid-column: span 6;
+.feature + .feature {
+  margin-top: clamp(4.5rem, 10vw, 9rem);
 }
 
-@media (max-width: 680px) {
-  .projects__grid > .project-card {
-    grid-column: 1 / -1;
-  }
+.feature + .feature .feature__demo {
+  order: -1;
 }
 
-.projects__more {
-  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+.feature:nth-of-type(2) {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 }
 
-.projects__more-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin-bottom: 1rem;
+.feature__demo {
+  height: 100%;
+  min-height: clamp(26rem, 42vw, 36rem);
 }
 
-.projects__list {
-  padding: 0.25rem clamp(1.25rem, 3vw, 1.75rem);
-  border-radius: var(--radius-md);
+.feature__name {
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
-.projects__row {
-  display: grid;
-  grid-template-columns: minmax(10rem, 14rem) 1fr auto;
-  align-items: baseline;
-  gap: 0.25rem 1.5rem;
-  padding: 1.125rem 0;
+.feature__tagline {
+  margin-top: 1rem;
+  font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+  font-weight: 550;
+  letter-spacing: -0.018em;
+  line-height: 1.35;
 }
 
-.projects__row + .projects__row {
-  border-top: 1px solid var(--glass-line);
-}
-
-.projects__row-main {
-  display: flex;
-  flex-direction: column;
-}
-
-.projects__row-name {
-  font-weight: 600;
-}
-
-.projects__row-kind {
-  font-size: 0.8125rem;
-  color: var(--text-tertiary);
-}
-
-.projects__row-tagline {
-  font-size: 0.9375rem;
+.feature__description {
+  margin-top: 0.875rem;
   color: var(--text-secondary);
 }
 
-@media (max-width: 680px) {
-  .projects__row {
-    grid-template-columns: 1fr;
+.feature__steps {
+  counter-reset: step;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.375rem;
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+.feature__steps li {
+  counter-increment: step;
+}
+
+.feature__steps li::before {
+  content: counter(step) ' ';
+  color: var(--accent);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.375rem;
+  margin-top: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.375rem;
+  margin-top: 1rem;
+}
+
+.rows {
+  margin-top: clamp(4.5rem, 9vw, 8rem);
+}
+
+.rows + .rows {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.rows__title {
+  margin-bottom: 0.875rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.row {
+  border-top: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.row summary,
+.row__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) 1.25rem;
+  gap: 0.25rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.row summary {
+  align-items: baseline;
+  padding: 1.375rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.row summary::-webkit-details-marker {
+  display: none;
+}
+
+.row__name {
+  font-size: clamp(1.375rem, 2.3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.032em;
+  line-height: 1.15;
+  transition: color 0.2s;
+}
+
+.row summary:hover .row__name {
+  color: var(--accent);
+}
+
+.row__tagline {
+  color: var(--text-secondary);
+}
+
+.row__sign {
+  align-self: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  transition: rotate 0.4s var(--ease);
+}
+
+.row[open] .row__sign {
+  rotate: 45deg;
+}
+
+.row__body {
+  padding-bottom: 2rem;
+}
+
+.row__role {
+  color: var(--text-secondary);
+}
+
+.row__body .facts,
+.row__stack {
+  margin-top: 0.875rem;
+}
+
+/* Rows slide open where the browser can animate to a natural height. */
+@supports (interpolate-size: allow-keywords) {
+  .row {
+    interpolate-size: allow-keywords;
+  }
+
+  .row::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.45s var(--ease), content-visibility 0.45s allow-discrete;
+  }
+
+  .row[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .feature,
+  .feature:nth-of-type(2) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature + .feature .feature__demo {
+    order: 0;
+  }
+
+  .feature__demo {
+    min-height: 26rem;
+  }
+
+  .row summary {
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+  }
+
+  .row__tagline {
+    grid-row: 2;
+  }
+
+  .row__sign {
+    grid-area: 1 / 2;
+  }
+
+  .row__body {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
